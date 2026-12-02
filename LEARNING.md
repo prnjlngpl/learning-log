@@ -19,9 +19,9 @@ I write 5 lines a day. If I can't explain something simply, I don't understand i
 - **Used in:** LeetCode 584 Find Customer Referee, 1757 Recyclable and Low Fat Products, HackerRank Revising the Select Query I
 - **Still unsure:** does `NOT IN (2)` have the same NULL problem? How do `COUNT(col)` and `COUNT(*)` treat NULLs?
 
-## Day 1 · 1 Dec 2026 · ML: what supervised learning is
-- **In one line:**
-- **Example:**
-- **Trap:**
-- **Used in:** DeepLearning.AI ML Specialization C1
-- **Still unsure:**
+## Day 1 · 1 Dec 2026 · SQL OR, DISTINCT, ORDER BY + LIMIT
+- **In one line:** ORDER BY sorts the rows and LIMIT keeps the top few, so "sort, then take row 1" is how you find a smallest or largest. You can sort by a calculation like `LENGTH(col)`, and a second sort column only breaks ties.
+- **Example:** shortest city name, ties A→Z: `ORDER BY LENGTH(CITY), CITY LIMIT 1` · longest: `ORDER BY LENGTH(CITY) DESC, CITY LIMIT 1` · authors who viewed their own article: `SELECT DISTINCT author_id AS id ... WHERE author_id = viewer_id`
+- **Trap:** I wrote `ORDER BY CITY`, which sorts by name, not length, plus `AESC` and `DESC CITY`. DESC goes after the column. Without DISTINCT, an author shows up once per self-view.
+- **Used in:** LeetCode 595 Big Countries, 1148 Article Views I, HackerRank Weather Observation Station 5
+- **Still unsure:** how to get both cities in one query (UNION? window functions?)
